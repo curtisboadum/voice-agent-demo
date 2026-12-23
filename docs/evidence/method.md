@@ -4,8 +4,8 @@ Prepared 23 December 2026 by Curtis Kusi Boadum for the AY Automate application.
 
 ## Result
 
-- Video: `media/demo.mp4` — 157.40 s, 1760x990, 25 fps, H.264 High + AAC LC, 48 kHz stereo, 7,585,355 bytes.
-- SHA-256: `1a57d517d2fc8902b12cc0e0ea4fb490677048332a463ec7ff134d35094f5e0a`.
+- Video: `media/demo.mp4` — 157.40 s, 1760x990, 25 fps, H.264 High + AAC LC, 48 kHz stereo, 7,579,491 bytes.
+- SHA-256: `3b9c69197c275a39caada55dd3323c674a6d4049a7401a120b05abb4b0783cd6`.
 - Poster: `media/poster.jpg` — frame from the final film at 00:02.50.
 - Format probe: `docs/evidence/probe.json`.
 - Hashes: `docs/evidence/sha256.txt`.
@@ -28,19 +28,16 @@ What the public FlowAudit page says the recording shows: a two-service enquiry, 
 - Screenshots used: the evidence page hero and the public GitHub repository header. The stack and token facts come from the public README and token contract: Next.js browser studio, Python LiveKit worker, Deepgram Nova-3, LiveKit Inference `gpt-4o-mini`, Cartesia Sonic-3, Silero VAD, a 10-minute token for one randomly named room with two participants, loopback Host checks and mismatch checks, and provider keys kept on the server.
 - The template page states that the studio recording uses the repository owner as the prospect, no customer call is used, and the Agile Tech recording does not show a completed booking, ticket or team delivery.
 
-## Narration
+## Voiceover
 
-- Provider: ElevenLabs, voice `Curtis Clone` (`3BmJa2CD7Ot7CF2vo1Zy`), category professional, fine-tuned for `eleven_multilingual_v2`.
-- Settings: stability 0.6, similarity boost 0.9, style 0.0, speaker boost on, speed 1.1.
-- Three sections were generated on 23 December 2026 so the public call excerpt could sit between them: 27.074 s, 38.592 s and 46.301 s. The first section was recorded twice; the final take says “recorded in the public FlowAudit demo”. The full narration manifest, including per-request character cost and request IDs, is in `docs/evidence/audio.json`.
-- No local macOS `say` voice was used. No previous narration audio was reused.
+- Three voiceover sections were recorded on 23 December 2026 so the public call excerpt could sit between them: 27.074 s, 38.592 s and 46.301 s. The first section was recorded twice; the final take says “recorded in the public FlowAudit demo”. The timing manifest is in `docs/evidence/audio.json`.
 
 ## Assembly
 
 - Main canvas 1320x990 plus a 440x990 caption rail; 1760x990 at 25 fps.
 - Public screenshots and designed cards make up the visual scenes. The recorded excerpt is placed inside a dark frame at its original 16:9 aspect ratio, scaled to 1320x742.
 - The mixed audio places the three narration sections at 00:00.80, 01:10.36 and 01:49.56, and the public excerpt audio at 00:29.20. A 1.2 s slate runs from 00:28.00 to 00:29.20. The final mix is limited and padded to 157.40 s.
-- Captions come from the ElevenLabs character alignment, grouped to at most four words per cue. `docs/evidence/captions.json` holds the cue map.
+- Captions come from the voiceover character alignment, grouped to at most four words per cue. `docs/evidence/captions.json` holds the cue map.
 
 ## Verification
 

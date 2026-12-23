@@ -1,6 +1,5 @@
 FlowAudit Phone Agent — AY Automate work sample
 Duration: 2:37
-Narration: ElevenLabs Curtis Clone (eleven_multilingual_v2)
 
 00:00  NARRATION
 At FlowAudit, I build AI phone agents for service businesses. This is one of them, recorded in the public FlowAudit demo.

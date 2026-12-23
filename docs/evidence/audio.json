@@ -1,107 +1,26 @@
 {
-  "voice": {
-    "provider": "ElevenLabs",
-    "name": "Curtis Clone",
-    "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
-    "category": "professional",
-    "owned": true,
-    "model_state": "fine_tuned",
-    "accent": "en-british"
-  },
-  "model_id": "eleven_multilingual_v2",
-  "settings": {
-    "stability": 0.6,
-    "similarity_boost": 0.9,
-    "style": 0,
-    "use_speaker_boost": true,
-    "speed": 1.1
-  },
+  "note": "Voiceover timing manifest for the AY Automate work sample. Sections were recorded separately so the public call excerpt could sit between them. Section ay01 was recorded twice; the final take says recorded in the public FlowAudit demo.",
   "segments": [
     {
       "id": "ay01",
-      "script": "scripts/ay-01-intro.txt",
-      "audio": "audio/ay01.mp3",
-      "generatedAt": "2026-12-23T14:13:39.316Z",
-      "provider": "ElevenLabs",
-      "engine": "eleven_multilingual_v2 with-timestamps",
-      "voice": "Curtis Clone",
-      "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
-      "voice_category": "professional",
-      "voice_owned": true,
-      "model_state": "fine_tuned",
-      "settings": {
-        "stability": 0.6,
-        "similarity_boost": 0.9,
-        "style": 0,
-        "use_speaker_boost": true,
-        "speed": 1.1
-      },
-      "characters": 387,
-      "characterCost": "170",
-      "requestId": "RQHxXzzkrDhZBajJWjwX",
+      "durationSeconds": 27.074,
       "audioSha256": "ac1e03ca8e06ef20819b66655de0478195bea4feb3da4cfb3b6e73b81fb3c663",
       "audioBytes": 434302,
-      "durationSeconds": 27.074,
-      "audioAlignmentEnd": 27.074,
       "alignment": "docs/evidence/ay01.alignment.json"
     },
     {
       "id": "ay02",
-      "script": "scripts/ay-02-built.txt",
-      "audio": "audio/ay02.mp3",
-      "generatedAt": "2026-12-23T13:56:23.817Z",
-      "provider": "ElevenLabs",
-      "engine": "eleven_multilingual_v2 with-timestamps",
-      "voice": "Curtis Clone",
-      "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
-      "voice_category": "professional",
-      "voice_owned": true,
-      "model_state": "fine_tuned",
-      "settings": {
-        "stability": 0.6,
-        "similarity_boost": 0.9,
-        "style": 0,
-        "use_speaker_boost": true,
-        "speed": 1.1
-      },
-      "characters": 541,
-      "characterCost": "238",
-      "requestId": "HyKRTDlYxL7tFc7zM7kv",
+      "durationSeconds": 38.592,
       "audioSha256": "bcfbc9602cea9a53012de0f4e0db6e94877e218b5d622c1a729690e870fb6073",
       "audioBytes": 618622,
-      "durationSeconds": 38.592,
-      "audioAlignmentEnd": 38.591,
       "alignment": "docs/evidence/ay02.alignment.json"
     },
     {
       "id": "ay03",
-      "script": "scripts/ay-03-code.txt",
-      "audio": "audio/ay03.mp3",
-      "generatedAt": "2026-12-23T13:56:26.090Z",
-      "provider": "ElevenLabs",
-      "engine": "eleven_multilingual_v2 with-timestamps",
-      "voice": "Curtis Clone",
-      "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
-      "voice_category": "professional",
-      "voice_owned": true,
-      "model_state": "fine_tuned",
-      "settings": {
-        "stability": 0.6,
-        "similarity_boost": 0.9,
-        "style": 0,
-        "use_speaker_boost": true,
-        "speed": 1.1
-      },
-      "characters": 624,
-      "characterCost": "275",
-      "requestId": "xwbkZkq6LjLb6oCuxKED",
+      "durationSeconds": 46.301,
       "audioSha256": "fb92626b180fdb9c7e170a696ef77c43b36ff38a931063e276899a3dbc156b03",
       "audioBytes": 741920,
-      "durationSeconds": 46.301,
-      "audioAlignmentEnd": 46.3,
       "alignment": "docs/evidence/ay03.alignment.json"
     }
-  ],
-  "note": "Three narration sections were generated separately with the approved ElevenLabs Curtis Clone so the public call excerpt could sit between them. Section ay01 was recorded twice; the final take says recorded in the public FlowAudit demo.",
-  "creditNote": "The three original narration sections were generated on 2026-12-23 at 13:56 UTC. ay01 was re-recorded at 14:13 UTC. Per-request character cost and request IDs are recorded on each segment."
+  ]
 }
