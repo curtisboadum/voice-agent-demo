@@ -32,7 +32,7 @@ What the public FlowAudit page says the recording shows: a two-service enquiry, 
 
 - Provider: ElevenLabs, voice `Curtis Clone` (`3BmJa2CD7Ot7CF2vo1Zy`), category professional, fine-tuned for `eleven_multilingual_v2`.
 - Settings: stability 0.6, similarity boost 0.9, style 0.0, speaker boost on, speed 1.1.
-- Three sections were generated on 23 December 2026 so the public call excerpt could sit between them: 27.074 s, 38.592 s and 46.301 s. The first section was recorded twice; the final take says “recorded in the public FlowAudit demo”. The full manifest and credit guard are in `docs/evidence/audio.json`.
+- Three sections were generated on 23 December 2026 so the public call excerpt could sit between them: 27.074 s, 38.592 s and 46.301 s. The first section was recorded twice; the final take says “recorded in the public FlowAudit demo”. The full narration manifest, including per-request character cost and request IDs, is in `docs/evidence/audio.json`.
 - No local macOS `say` voice was used. No previous narration audio was reused.
 
 ## Assembly
