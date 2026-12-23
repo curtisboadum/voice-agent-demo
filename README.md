@@ -2,7 +2,7 @@
 
 Public page: https://curtisboadum.github.io/voice-agent-demo/
 
-A 2m 33s voice-narrated walkthrough prepared by Curtis Kusi Boadum for AY Automate. It opens with a public FlowAudit recorded call, then shows the workflow around the call and the public code behind the voice layer.
+A 2m 34s voice-narrated walkthrough prepared by Curtis Kusi Boadum for AY Automate. It opens with a public FlowAudit recorded call, then shows the workflow around the call and the public code behind the voice layer.
 
 - Video: `media/demo.mp4`
 - Transcript: `media/transcript.txt`

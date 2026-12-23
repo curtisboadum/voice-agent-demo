@@ -1,0 +1,122 @@
+{
+  "fps": 25,
+  "frames": 3845,
+  "durationSeconds": 153.8,
+  "mainSegments": [
+    {
+      "kind": "image",
+      "name": "s01-open",
+      "start": 0,
+      "end": 255
+    },
+    {
+      "kind": "image",
+      "name": "s02-context-a",
+      "start": 255,
+      "end": 475
+    },
+    {
+      "kind": "image",
+      "name": "s02-context-b",
+      "start": 475,
+      "end": 700
+    },
+    {
+      "kind": "image",
+      "name": "s03-slate",
+      "start": 700,
+      "end": 730
+    },
+    {
+      "kind": "call",
+      "name": "call-main",
+      "start": 730,
+      "end": 1660
+    },
+    {
+      "kind": "image",
+      "name": "s04-limits",
+      "start": 1660,
+      "end": 2057
+    },
+    {
+      "kind": "image",
+      "name": "arch-0",
+      "start": 2057,
+      "end": 2171
+    },
+    {
+      "kind": "image",
+      "name": "arch-1",
+      "start": 2171,
+      "end": 2242
+    },
+    {
+      "kind": "image",
+      "name": "arch-2",
+      "start": 2242,
+      "end": 2353
+    },
+    {
+      "kind": "image",
+      "name": "arch-3",
+      "start": 2353,
+      "end": 2435
+    },
+    {
+      "kind": "image",
+      "name": "arch-4",
+      "start": 2435,
+      "end": 2487
+    },
+    {
+      "kind": "image",
+      "name": "arch-5",
+      "start": 2487,
+      "end": 2650
+    },
+    {
+      "kind": "image",
+      "name": "s05-evidence",
+      "start": 2650,
+      "end": 2821
+    },
+    {
+      "kind": "image",
+      "name": "s06-code",
+      "start": 2821,
+      "end": 3194
+    },
+    {
+      "kind": "image",
+      "name": "s07-token",
+      "start": 3194,
+      "end": 3363
+    },
+    {
+      "kind": "image",
+      "name": "s08a-system",
+      "start": 3363,
+      "end": 3619
+    },
+    {
+      "kind": "image",
+      "name": "s08b-ay",
+      "start": 3619,
+      "end": 3845
+    }
+  ],
+  "railItems": 85,
+  "videoSha256": "bf5c0990cc4c466f5cba5b8ce6bbfca8f1b34f468881a59e6b9f8a5755c90235",
+  "railFonts": [
+    "60px",
+    "58px"
+  ],
+  "offsets": {
+    "ay01": 20,
+    "slate": 700,
+    "clip": 730,
+    "ay02": 1670,
+    "ay03": 2650
+  }
+}

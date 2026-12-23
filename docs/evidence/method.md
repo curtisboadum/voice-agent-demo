@@ -4,8 +4,8 @@ Prepared 23 December 2026 by Curtis Kusi Boadum for the AY Automate application.
 
 ## Result
 
-- Video: `media/demo.mp4` — 152.80 s, 1760x990, 25 fps, H.264 High + AAC LC, 48 kHz stereo, 7,203,421 bytes.
-- SHA-256: `4cecbe93da9430a80cc5e537318968f414512b5ade6cb9cf19f85fb64cc12ba0`.
+- Video: `media/demo.mp4` — 153.80 s, 1760x990, 25 fps, H.264 High + AAC LC, 48 kHz stereo, 7,296,694 bytes.
+- SHA-256: `bf5c0990cc4c466f5cba5b8ce6bbfca8f1b34f468881a59e6b9f8a5755c90235`.
 - Poster: `media/poster.jpg` — frame from the final film at 00:02.50.
 - Format probe: `docs/evidence/probe.json`.
 - Hashes: `docs/evidence/sha256.txt`.
@@ -16,7 +16,7 @@ Prepared 23 December 2026 by Curtis Kusi Boadum for the AY Automate application.
 
 - Public page: https://flowaudit.co.uk/demos (captured 23 December 2026).
 - Public video source: https://flowaudit.co.uk/media/smart-home.mp4 — 229.10 s, 1920x1080, H.264/AAC, 14,762,673 bytes, SHA-256 `e072e16c04c53b6cc2dfe30b263660a16a432d792e55d2fbf909ae6e6acf7484`.
-- Excerpt used: 2:48.0 to 3:25.2 of the source (37.20 s). The public page calls this the Street Smart Home Services 3:49 recording. Privacy edits in the source are preserved.
+- Excerpt used: 2:48.0 to 3:25.2 of the source (37.20 s), placed at 00:29.20 in the film. The public page calls this the Street Smart Home Services 3:49 recording. Privacy edits in the source are preserved.
 - Public page screenshots used: the `/demos` limits section and header, captured at 1320x990 on 23 December 2026.
 
 What the public FlowAudit page says the recording shows: a two-service enquiry, both appointments booked, property details captured, availability checked and a booking record left for the team. It says the recording does not show attendance, completion, payment, a customer result, universal compatibility or production reliability.
@@ -32,21 +32,21 @@ What the public FlowAudit page says the recording shows: a two-service enquiry, 
 
 - Provider: ElevenLabs, voice `Curtis Clone` (`3BmJa2CD7Ot7CF2vo1Zy`), category professional, fine-tuned for `eleven_multilingual_v2`.
 - Settings: stability 0.6, similarity boost 0.9, style 0.0, speaker boost on, speed 1.1.
-- Three sections were generated on 23 December 2026 so the public call excerpt could sit between them: 25.913 s, 38.592 s and 46.301 s. The full manifest and credit guard are in `docs/evidence/audio.json`.
-- No local macOS `say` voice was used. No previous recording was reused.
+- Three sections were generated on 23 December 2026 so the public call excerpt could sit between them: 27.074 s, 38.592 s and 46.301 s. The first section was recorded twice; the final take says “recorded in the public FlowAudit demo”. The full manifest and credit guard are in `docs/evidence/audio.json`.
+- No local macOS `say` voice was used. No previous narration audio was reused.
 
 ## Assembly
 
 - Main canvas 1320x990 plus a 440x990 caption rail; 1760x990 at 25 fps.
 - Public screenshots and designed cards make up the visual scenes. The recorded excerpt is placed inside a dark frame at its original 16:9 aspect ratio, scaled to 1320x742.
-- The mixed audio places the three narration sections at 00:00.80, 01:05.80 and 01:45.00, and the public excerpt audio at 00:28.20. The final mix is limited and padded to 152.80 s.
+- The mixed audio places the three narration sections at 00:00.80, 01:06.80 and 01:46.00, and the public excerpt audio at 00:29.20. A 1.2 s slate runs from 00:28.00 to 00:29.20. The final mix is limited and padded to 153.80 s.
 - Captions come from the ElevenLabs character alignment, grouped to at most four words per cue. `docs/evidence/captions.json` holds the cue map.
 
 ## Verification
 
-- `ffprobe`: 1760x990, 25 fps, H.264 + AAC, 48 kHz stereo, 152.80 s, 3,819 decoded frames.
+- `ffprobe`: 1760x990, 25 fps, H.264 + AAC, 48 kHz stereo, 153.80 s, 3,843 decoded frames.
 - `ffmpeg -v error -i media/demo.mp4 -f null -`: no errors.
-- Audio: mean volume -22.2 dB, max -0.4 dB.
+- Audio: mean volume -22.2 dB, max -0.3 dB.
 - `whisper-cli` base.en spot-checks confirmed the three narration sections and the call excerpt are present in the final mix. ASR-only variations such as "Flow Audit" and "next JS" do not change the script.
 - Visual checks used contact sheets and full-size frame inspection at key scenes. No human listening test was performed; the owner still needs to judge voice naturalness and editorial taste.
 

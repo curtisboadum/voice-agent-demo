@@ -17,14 +17,14 @@
     "speed": 1.1
   },
   "gate": {
-    "checkedAt": "2026-12-23T13:56:14.612Z",
+    "checkedAt": "2026-12-23T14:13:37.864Z",
     "accountTier": "creator",
     "accountStatus": "active",
-    "creditsBefore": 6998,
+    "creditsBefore": 8195,
     "creditLimit": 151090,
-    "remainingBefore": 144092,
-    "remainingAfter": 144092,
-    "costThisRun": 2720,
+    "remainingBefore": 142895,
+    "remainingAfter": 142895,
+    "costThisRun": 387,
     "overageExtensionEnabled": false,
     "approvedVoiceMatch": true
   },
@@ -33,7 +33,7 @@
       "id": "ay01",
       "script": "scripts/ay-01-intro.txt",
       "audio": "audio/ay01.mp3",
-      "generatedAt": "2026-12-23T13:56:21.901Z",
+      "generatedAt": "2026-12-23T14:13:39.316Z",
       "provider": "ElevenLabs",
       "engine": "eleven_multilingual_v2 with-timestamps",
       "voice": "Curtis Clone",
@@ -48,13 +48,13 @@
         "use_speaker_boost": true,
         "speed": 1.1
       },
-      "characters": 378,
-      "characterCost": "166",
-      "requestId": "uT5cdjdVvSPj0KkEC3vN",
-      "audioSha256": "6cc6f6758e1054d27cf84504c27778dbfb26cde678b174fa841c1c164d16055f",
-      "audioBytes": 415494,
-      "durationSeconds": 25.913,
-      "audioAlignmentEnd": 25.913,
+      "characters": 387,
+      "characterCost": "170",
+      "requestId": "RQHxXzzkrDhZBajJWjwX",
+      "audioSha256": "ac1e03ca8e06ef20819b66655de0478195bea4feb3da4cfb3b6e73b81fb3c663",
+      "audioBytes": 434302,
+      "durationSeconds": 27.074,
+      "audioAlignmentEnd": 27.074,
       "alignment": "docs/evidence/ay01.alignment.json"
     },
     {
@@ -114,5 +114,5 @@
       "alignment": "docs/evidence/ay03.alignment.json"
     }
   ],
-  "note": "Three narration sections were generated separately with the approved ElevenLabs Curtis Clone so the public call excerpt could sit between them."
+  "note": "Three narration sections were generated separately with the approved ElevenLabs Curtis Clone so the public call excerpt could sit between them. Section ay01 was recorded twice; the final take says recorded in the public FlowAudit demo."
 }
