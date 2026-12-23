@@ -1,5 +1,5 @@
 FlowAudit Phone Agent — AY Automate work sample
-Duration: 2:34
+Duration: 2:37
 Narration: ElevenLabs Curtis Clone (eleven_multilingual_v2)
 
 00:00  NARRATION
@@ -8,7 +8,7 @@ At FlowAudit, I build AI phone agents for service businesses. This is one of the
 On a call like this, several things have to go right. A caller needs two things: an end-of-tenancy deep clean and a painter. The agent has to understand both requests, collect the property details, check availability, and leave the team with a booking they can use.
 
 00:29  PUBLIC RECORDED EXCERPT
-[Public recorded excerpt — FlowAudit /demos, Street Smart Home Services, 2:48–3:25 of the public 3:49 recording. Privacy edits preserved.]
+[Public recorded excerpt — FlowAudit /demos, Street Smart Home Services, 2:48–3:29 of the public 3:49 recording. Privacy edits preserved.]
 
 Agent: To proceed, may I have the name to save on the painting service booking as well?
 Caller: Yeah, my [privacy redaction].
@@ -17,19 +17,20 @@ Caller: Yep, same address.
 Agent: The painting service is proposed for tomorrow at 1 in the afternoon. Shall I go ahead and book that appointment?
 Caller: Yep. Let's book that.
 Agent: Both the deep cleaning for tomorrow at 9 in the morning and the painting for tomorrow at 1 in the afternoon are now booked.
+[Privacy beep]
 
-01:06  NARRATION
+01:10  NARRATION
 That is one call, two appointments, written into the connected calendar. The public page also shows what the demo does not prove: attendance, payment, or a customer result. I keep that boundary visible.
 
 I built the workflow around the call. The caller speaks naturally. Speech recognition turns that into text. The model decides which step comes next, asks for missing details, and calls tools for availability and booking. The reply comes back as speech. Clear states and handoffs keep the agent on the agreed path and tell it when to stop.
 
-01:46  NARRATION
+01:50  NARRATION
 On the engineering side, the public repo shows the foundation behind FlowAudit's phone agents: a Next.js browser studio, a Python LiveKit worker, a token boundary between the browser and voice providers, and a real microphone voice loop using Deepgram, GPT-4o-mini and Cartesia. The browser requests a short-lived token for one room. Provider keys stay on the server.
 
-02:15  NARRATION
+02:18  NARRATION
 What I care about is the whole system: capturing the need, checking availability, making the booking, keeping a record, and making failure visible.
 
-02:25  NARRATION
+02:28  NARRATION
 That is what I would bring to AY Automate client teams. The public recordings and the code are linked below.
 
 Links shown in the closing card:
