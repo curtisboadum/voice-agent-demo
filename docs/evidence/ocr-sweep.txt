@@ -1,0 +1,5 @@
+Frame OCR privacy sweep — 23 December 2026
+
+Method: ffmpeg extracted one frame every 5 seconds from media/demo.mp4 (0-150 s, 31 frames); tesseract transcribed each frame.
+Search terms: kedolabs, kedo, wuss, emails, phone-number-like strings.
+Result: no matches in the delivered film. The only '@' matches were OCR artifacts from calendar/icon glyphs and the closing copy "AY Automate client teams" at 02:25-02:30. The public FlowAudit excerpt keeps its original privacy edits.

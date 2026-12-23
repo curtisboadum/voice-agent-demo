@@ -48,7 +48,7 @@ What the public FlowAudit page says the recording shows: a two-service enquiry, 
 - `ffmpeg -v error -i media/demo.mp4 -f null -`: no errors.
 - Audio: mean volume -22.2 dB, max -0.3 dB.
 - `whisper-cli` base.en spot-checks confirmed the three narration sections and the call excerpt are present in the final mix; the ASR output is in `docs/evidence/whisper-transcript.txt`. ASR-only variations such as "Flow Audit" and "next JS" do not change the script.
-- Visual checks used contact sheets and full-size frame inspection at key scenes. No human listening test was performed; the owner still needs to judge voice naturalness and editorial taste.
+- Visual checks used contact sheets and full-size frame inspection at key scenes. A 5-second OCR sweep of the delivered film (`docs/evidence/ocr-sweep.txt`) found no "Kedolabs", "wuss", email or phone-number markers. No human listening test was performed; the owner still needs to judge voice naturalness and editorial taste.
 
 ## Limits
 
