@@ -1,0 +1,118 @@
+{
+  "voice": {
+    "provider": "ElevenLabs",
+    "name": "Curtis Clone",
+    "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
+    "category": "professional",
+    "owned": true,
+    "model_state": "fine_tuned",
+    "accent": "en-british"
+  },
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.6,
+    "similarity_boost": 0.9,
+    "style": 0,
+    "use_speaker_boost": true,
+    "speed": 1.1
+  },
+  "gate": {
+    "checkedAt": "2026-12-23T13:56:14.612Z",
+    "accountTier": "creator",
+    "accountStatus": "active",
+    "creditsBefore": 6998,
+    "creditLimit": 151090,
+    "remainingBefore": 144092,
+    "remainingAfter": 144092,
+    "costThisRun": 2720,
+    "overageExtensionEnabled": false,
+    "approvedVoiceMatch": true
+  },
+  "segments": [
+    {
+      "id": "ay01",
+      "script": "scripts/ay-01-intro.txt",
+      "audio": "audio/ay01.mp3",
+      "generatedAt": "2026-12-23T13:56:21.901Z",
+      "provider": "ElevenLabs",
+      "engine": "eleven_multilingual_v2 with-timestamps",
+      "voice": "Curtis Clone",
+      "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
+      "voice_category": "professional",
+      "voice_owned": true,
+      "model_state": "fine_tuned",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.9,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 1.1
+      },
+      "characters": 378,
+      "characterCost": "166",
+      "requestId": "uT5cdjdVvSPj0KkEC3vN",
+      "audioSha256": "6cc6f6758e1054d27cf84504c27778dbfb26cde678b174fa841c1c164d16055f",
+      "audioBytes": 415494,
+      "durationSeconds": 25.913,
+      "audioAlignmentEnd": 25.913,
+      "alignment": "docs/evidence/ay01.alignment.json"
+    },
+    {
+      "id": "ay02",
+      "script": "scripts/ay-02-built.txt",
+      "audio": "audio/ay02.mp3",
+      "generatedAt": "2026-12-23T13:56:23.817Z",
+      "provider": "ElevenLabs",
+      "engine": "eleven_multilingual_v2 with-timestamps",
+      "voice": "Curtis Clone",
+      "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
+      "voice_category": "professional",
+      "voice_owned": true,
+      "model_state": "fine_tuned",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.9,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 1.1
+      },
+      "characters": 541,
+      "characterCost": "238",
+      "requestId": "HyKRTDlYxL7tFc7zM7kv",
+      "audioSha256": "bcfbc9602cea9a53012de0f4e0db6e94877e218b5d622c1a729690e870fb6073",
+      "audioBytes": 618622,
+      "durationSeconds": 38.592,
+      "audioAlignmentEnd": 38.591,
+      "alignment": "docs/evidence/ay02.alignment.json"
+    },
+    {
+      "id": "ay03",
+      "script": "scripts/ay-03-code.txt",
+      "audio": "audio/ay03.mp3",
+      "generatedAt": "2026-12-23T13:56:26.090Z",
+      "provider": "ElevenLabs",
+      "engine": "eleven_multilingual_v2 with-timestamps",
+      "voice": "Curtis Clone",
+      "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
+      "voice_category": "professional",
+      "voice_owned": true,
+      "model_state": "fine_tuned",
+      "settings": {
+        "stability": 0.6,
+        "similarity_boost": 0.9,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 1.1
+      },
+      "characters": 624,
+      "characterCost": "275",
+      "requestId": "xwbkZkq6LjLb6oCuxKED",
+      "audioSha256": "fb92626b180fdb9c7e170a696ef77c43b36ff38a931063e276899a3dbc156b03",
+      "audioBytes": 741920,
+      "durationSeconds": 46.301,
+      "audioAlignmentEnd": 46.3,
+      "alignment": "docs/evidence/ay03.alignment.json"
+    }
+  ],
+  "note": "Three narration sections were generated separately with the approved ElevenLabs Curtis Clone so the public call excerpt could sit between them."
+}

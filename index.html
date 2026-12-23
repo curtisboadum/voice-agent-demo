@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlowAudit Phone Agent — AY Automate work sample | Curtis Kusi Boadum</title>
+  <meta name="description" content="A 2m 33s walkthrough of a live FlowAudit phone agent, one public recorded call, and the public code behind the voice layer." />
+  <link rel="stylesheet" href="media/fonts/fonts.css" />
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --paper-2: #ebe4d7;
+      --card: #fffdf8;
+      --ink: #1b1c1a;
+      --muted: #5e655f;
+      --line: #d8d1c1;
+      --green: #0f6b5c;
+      --green-dark: #0c2b23;
+      --green-soft: #e3f0eb;
+      --gold: #dca65d;
+      --rust: #a35a39;
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 10px 14px; z-index: 100; }
+    .skip:focus { left: 12px; top: 12px; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+    .eyebrow { margin: 0 0 14px; font-size: 12px; line-height: 1.3; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.03em; margin: 0; }
+    p { margin: 0; }
+
+    header.top { padding: 22px 0; border-bottom: 1px solid rgba(216,209,193,.75); background: var(--paper); }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
+    nav.links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    nav.links a { font-size: 14px; font-weight: 650; text-decoration: none; color: var(--muted); }
+    nav.links a:hover { color: var(--green); }
+    nav.links a.go { color: var(--green); border-bottom: 1px solid rgba(15,107,92,.35); padding-bottom: 2px; }
+
+    .hero { background: var(--green-dark); color: #f8f4ea; padding: 68px 0 152px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; right: -120px; top: -180px; width: 520px; height: 520px; border: 1px solid rgba(220,166,93,.18); border-radius: 50%; pointer-events: none; }
+    .hero::before { content: ''; position: absolute; right: 10px; top: -90px; width: 330px; height: 330px; border: 1px solid rgba(220,166,93,.14); border-radius: 50%; pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(270px, .65fr); gap: 56px; align-items: end; position: relative; z-index: 1; }
+    .hero .eyebrow { color: var(--gold); }
+    .hero h1 { font-size: clamp(48px, 7vw, 86px); line-height: .98; max-width: 780px; }
+    .hero .lede { margin-top: 24px; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.45; color: #c7d5cf; max-width: 680px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 12px 20px; font-size: 15px; font-weight: 700; text-decoration: none; border: 1px solid transparent; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+    .btn.gold { background: var(--gold); color: #1d1b17; }
+    .btn.gold:hover { background: #e7b773; }
+    .btn.line-light { border-color: rgba(255,255,255,.25); color: #f8f4ea; }
+    .btn.line-light:hover { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.06); }
+    .hero-facts { border-left: 2px solid var(--gold); padding-left: 22px; }
+    .hero-facts dl { margin: 0; display: grid; gap: 18px; }
+    .hero-facts div { display: grid; gap: 3px; }
+    .hero-facts dt { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #93ada5; }
+    .hero-facts dd { margin: 0; font-size: 16px; font-weight: 600; color: #f2eee3; line-height: 1.35; }
+
+    .film { margin-top: -108px; position: relative; z-index: 2; }
+    .film-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: 0 24px 60px rgba(12,43,35,.16); }
+    .video-shell { position: relative; border-radius: 13px; overflow: hidden; background: #0f161c; aspect-ratio: 1760 / 990; }
+    video { display: block; width: 100%; height: 100%; background: #0f161c; }
+    .film-meta { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 14px 6px 3px; color: var(--muted); font-size: 13.5px; }
+    .film-meta a { color: var(--green); font-weight: 650; text-decoration: none; }
+    .film-meta a:hover { text-decoration: underline; }
+
+    main section { padding: 78px 0 0; }
+    .section-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .75fr); gap: 40px; align-items: end; margin-bottom: 32px; }
+    .section-head .eyebrow { color: var(--green); margin-bottom: 10px; }
+    .section-head h2 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.02; }
+    .section-head p { color: var(--muted); font-size: 19px; line-height: 1.5; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 24px; display: flex; flex-direction: column; min-height: 248px; }
+    .card .num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 13px; font-weight: 800; margin-bottom: 18px; }
+    .card h3 { font-size: 30px; line-height: 1.08; margin-bottom: 12px; }
+    .card p { color: var(--muted); font-size: 16px; line-height: 1.5; }
+    .card a.card-link { margin-top: auto; padding-top: 20px; color: var(--green); font-size: 14px; font-weight: 750; text-decoration: none; }
+    .card a.card-link:hover { text-decoration: underline; }
+
+    .truth { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel { border-radius: var(--radius); padding: 30px 30px 28px; }
+    .panel.shows { background: var(--card); border: 1px solid var(--line); }
+    .panel.limits { background: var(--green-dark); color: #f4f0e5; border: 1px solid var(--green-dark); }
+    .panel .label { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px; color: var(--green); }
+    .panel.limits .label { color: var(--gold); }
+    .panel h3 { font-size: 34px; line-height: 1.08; margin-bottom: 16px; max-width: 460px; }
+    .panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 11px; }
+    .panel li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.45; }
+    .panel li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .panel.limits li::before { background: var(--gold); }
+    .panel.limits li { color: #dbe6e1; }
+    .panel .fine { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .panel.limits .fine { border-color: rgba(255,255,255,.14); color: #b6c9c2; }
+
+    .chapters-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: start; }
+    .chapters { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 10px; }
+    .chapter { width: 100%; display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 12px; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 14px 14px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; border-radius: 10px; }
+    .chapter:last-child { border-bottom: 0; }
+    .chapter:hover { background: #f5f0e5; }
+    .chapter time { font-family: var(--mono); font-size: 13px; color: var(--green); font-weight: 700; }
+    .chapter span.title { font-weight: 650; font-size: 16px; }
+    .chapter span.play { font-size: 12px; color: var(--muted); font-weight: 650; }
+    .links { display: grid; gap: 10px; }
+    .link-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; }
+    .link-row:hover { border-color: #b7cdc5; background: #fff; }
+    .link-row .k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+    .link-row .v { display: block; font-weight: 700; font-size: 17px; line-height: 1.25; }
+    .link-row .url { display: block; margin-top: 2px; font-family: var(--mono); font-size: 12px; color: var(--muted); word-break: break-word; }
+    .link-row .arrow { flex: none; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--green); font-size: 16px; }
+
+    .about { margin: 82px 0 0; padding: 0 0 72px; }
+    .about-card { background: var(--paper-2); border: 1px solid #d3cbb9; border-radius: var(--radius); padding: 32px 34px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: start; }
+    .about-card h2 { font-size: 34px; margin-bottom: 12px; }
+    .about-card p { color: #4f5853; font-size: 15.5px; max-width: 770px; }
+    .about-card p + p { margin-top: 10px; }
+    .about-links { display: flex; flex-direction: column; gap: 10px; min-width: 200px; }
+    .about-links a { font-size: 14px; font-weight: 700; color: var(--green); text-decoration: none; }
+    .about-links a:hover { text-decoration: underline; }
+    footer.bottom { padding: 24px 0 42px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+    footer.bottom a { color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .section-head, .chapters-wrap { grid-template-columns: 1fr; gap: 30px; }
+      .hero { padding-bottom: 128px; }
+      .hero-facts { border-left: 0; border-top: 2px solid var(--gold); padding-left: 0; padding-top: 20px; }
+      .hero-facts dl { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .truth { grid-template-columns: 1fr; }
+      .about-card { grid-template-columns: 1fr; }
+      .about-links { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      .wrap { width: min(100% - 28px, 1160px); }
+      nav.links { display: none; }
+      .hero { padding: 46px 0 118px; }
+      .hero-facts dl { grid-template-columns: 1fr; }
+      .film-card { padding: 8px; border-radius: 16px; }
+      .film-meta { padding: 11px 4px 4px; font-size: 12.5px; }
+      main section { padding-top: 56px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .panel, .about-card { padding: 24px 22px; }
+      .chapter { grid-template-columns: 54px 1fr; }
+      .chapter .play { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#watch">Skip to the video</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">Curtis Kusi Boadum</a>
+      <nav class="links" aria-label="Page sections">
+        <a href="#watch">Watch</a>
+        <a href="#what">What it shows</a>
+        <a href="#chapters">Chapters</a>
+        <a href="#links">Public links</a>
+        <a class="go" href="https://flowaudit.co.uk/demos" target="_blank" rel="noopener">FlowAudit demo ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Work sample · AY Automate</p>
+        <h1>A phone agent that finishes the booking.</h1>
+        <p class="lede">A 2m 33s walkthrough of a live FlowAudit phone agent, one recorded call, and the public code behind the voice layer.</p>
+        <div class="hero-actions">
+          <a class="btn gold" href="#watch">Watch the walkthrough</a>
+          <a class="btn line-light" href="https://flowaudit.co.uk/demos" target="_blank" rel="noopener">Open the FlowAudit demo ↗</a>
+        </div>
+      </div>
+      <aside class="hero-facts" aria-label="At a glance">
+        <dl>
+          <div><dt>Running time</dt><dd>2 minutes 33 seconds</dd></div>
+          <div><dt>Narration</dt><dd>ElevenLabs Curtis Clone</dd></div>
+          <div><dt>Public proof</dt><dd>Recorded call + public repo</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap film" id="watch">
+    <div class="film-card">
+      <div class="video-shell">
+        <video id="demo-video" controls preload="metadata" poster="media/poster.jpg" playsinline aria-label="FlowAudit Phone Agent walkthrough for AY Automate, with Curtis Clone narration">
+          <source src="media/demo.mp4" type="video/mp4" />
+          Your browser cannot play the video. <a href="media/demo.mp4">Download the MP4</a>.
+        </video>
+      </div>
+      <div class="film-meta">
+        <span>2m 33s · 1760×990 · H.264/AAC · Curtis Clone narration · burned-in captions</span>
+        <span><a href="media/transcript.txt">Read the transcript</a> · <a href="media/demo.mp4" download>Download the MP4</a></span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="what">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What you are watching</p>
+            <h2>One real workflow, shown end to end.</h2>
+          </div>
+          <p>The walkthrough starts with a public FlowAudit recorded call. It then opens the workflow around the call and the public repository behind the voice layer.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>The live proof</h3>
+            <p>A home-services caller asks for an end-of-tenancy deep clean and a painter. In the public recording, the agent confirms both demo appointments in the connected calendar.</p>
+            <a class="card-link" href="https://flowaudit.co.uk/demos" target="_blank" rel="noopener">Watch the full FlowAudit recording ↗</a>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>The workflow</h3>
+            <p>The agent tracks states, asks for missing details, calls tools for availability and booking, and hands off when it should stop.</p>
+            <a class="card-link" href="#chapters" data-chapter="81">Jump to “Inside the workflow”</a>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>Public code</h3>
+            <p>The voice-layer foundation is open to inspect: a Next.js browser studio, a Python LiveKit worker, Deepgram to GPT-4o-mini to Cartesia, and a short-lived token boundary.</p>
+            <a class="card-link" href="https://curtisboadum.github.io/sdr-voice-studio-template/" target="_blank" rel="noopener">Open the public evidence page ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="truth">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Evidence and limits</p>
+            <h2>What this shows, and what it does not.</h2>
+          </div>
+          <p>A recorded demonstration is not a customer result. Both public sources state the boundary, and I keep it visible here.</p>
+        </div>
+        <div class="truth">
+          <div class="panel shows">
+            <p class="label">Shown in the walkthrough</p>
+            <h3>The recorded call and the public code.</h3>
+            <ul>
+              <li>A public FlowAudit recording of a two-service call, with its privacy edits intact.</li>
+              <li>Two demo appointments confirmed in the connected calendar during that call.</li>
+              <li>A public Next.js studio, Python LiveKit worker, voice loop and token boundary.</li>
+              <li>Clear labels on what is a template demo and what is a recorded demonstration.</li>
+            </ul>
+          </div>
+          <div class="panel limits">
+            <p class="label">Not shown or claimed</p>
+            <h3>No customer outcome, and no universal fit.</h3>
+            <ul>
+              <li>Attendance, completion or payment.</li>
+              <li>A customer result, review or endorsement.</li>
+              <li>Universal scheduling, CRM or telephony compatibility.</li>
+              <li>Production reliability or a compliance certification.</li>
+            </ul>
+            <p class="fine">The public <a href="https://flowaudit.co.uk/demos" target="_blank" rel="noopener" style="color:#f0cb91">FlowAudit demonstration page</a> lists the same limits. The public template page also states that its studio recording is a roleplay, no customer call is used, and the Agile Tech recording does not show a completed booking, ticket or team delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chapters">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Chapters</p>
+            <h2>Jump to the part you need.</h2>
+          </div>
+          <p>Click a chapter to jump the video to that point. The full transcript is linked below the film.</p>
+        </div>
+        <div class="chapters-wrap">
+          <div class="chapters" role="list">
+            <button class="chapter" type="button" data-time="0"><time>00:00</time><span class="title">The project</span><span class="play">Jump →</span></button>
+            <button class="chapter" type="button" data-time="8.6"><time>00:08</time><span class="title">One call, two appointments</span><span class="play">Jump →</span></button>
+            <button class="chapter" type="button" data-time="28.2"><time>00:28</time><span class="title">Public recorded excerpt</span><span class="play">Jump →</span></button>
+            <button class="chapter" type="button" data-time="65.4"><time>01:05</time><span class="title">What it shows and what it does not</span><span class="play">Jump →</span></button>
+            <button class="chapter" type="button" data-time="81.3"><time>01:21</time><span class="title">Inside the workflow</span><span class="play">Jump →</span></button>
+            <button class="chapter" type="button" data-time="105"><time>01:45</time><span class="title">Public code and evidence</span><span class="play">Jump →</span></button>
+            <button class="chapter" type="button" data-time="126.76"><time>02:07</time><span class="title">Token boundary</span><span class="play">Jump →</span></button>
+            <button class="chapter" type="button" data-time="133.52"><time>02:14</time><span class="title">The whole system</span><span class="play">Jump →</span></button>
+            <button class="chapter" type="button" data-time="143.76"><time>02:24</time><span class="title">For AY Automate</span><span class="play">Jump →</span></button>
+          </div>
+          <div class="links" id="links">
+            <a class="link-row" href="https://flowaudit.co.uk/demos" target="_blank" rel="noopener">
+              <span><span class="k">Public recordings</span><span class="v">FlowAudit Phone Agent</span><span class="url">flowaudit.co.uk/demos</span></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" href="https://curtisboadum.github.io/sdr-voice-studio-template/" target="_blank" rel="noopener">
+              <span><span class="k">Evidence page</span><span class="v">Phone agent template</span><span class="url">curtisboadum.github.io/sdr-voice-studio-template/</span></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" href="https://github.com/curtisboadum/sdr-voice-studio-template" target="_blank" rel="noopener">
+              <span><span class="k">Public repo</span><span class="v">sdr-voice-studio-template</span><span class="url">github.com/curtisboadum/sdr-voice-studio-template</span></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-row" href="https://github.com/curtisboadum" target="_blank" rel="noopener">
+              <span><span class="k">GitHub</span><span class="v">curtisboadum</span><span class="url">github.com/curtisboadum</span></span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about-card">
+          <div>
+            <p class="eyebrow" style="color:var(--green)">About this sample</p>
+            <h2>Method and provenance.</h2>
+            <p>Prepared by Curtis Kusi Boadum for AY Automate on 23 December 2026. Narration uses the approved ElevenLabs Curtis Clone voice (<span class="mono">eleven_multilingual_v2</span>).</p>
+            <p>The FlowAudit excerpt is 2:48 to 3:25 of the public 3:49 Street Smart Home Services recording at <a href="https://flowaudit.co.uk/demos" target="_blank" rel="noopener" style="color:var(--green);font-weight:650">flowaudit.co.uk/demos</a>, with its privacy edits intact. Public FlowAudit and template pages were captured on 23 December 2026. No private dashboard, leads or customer data were used.</p>
+          </div>
+          <div class="about-links">
+            <a href="media/transcript.txt">Read the transcript</a>
+            <a href="docs/evidence/method.md">Method and provenance</a>
+            <a href="https://github.com/curtisboadum/voice-agent-demo" target="_blank" rel="noopener">This page on GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <span>Curtis Kusi Boadum · work sample for AY Automate · 23 December 2026</span>
+      <span>No private FlowAudit data used · <a href="https://flowaudit.co.uk/demos" target="_blank" rel="noopener">public source recording</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const video = document.getElementById('demo-video');
+      if (!video) return;
+      const jump = (seconds) => {
+        const target = Math.max(0, Math.min(seconds, Number.isFinite(video.duration) ? video.duration - 0.1 : seconds));
+        video.currentTime = target;
+        video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        video.focus({ preventScroll: true });
+      };
+      document.querySelectorAll('[data-time]').forEach((el) => {
+        el.addEventListener('click', () => jump(Number(el.dataset.time)));
+      });
+      document.querySelectorAll('[data-chapter]').forEach((el) => {
+        el.addEventListener('click', (event) => { event.preventDefault(); jump(Number(el.dataset.chapter)); });
+      });
+    })();
+  </script>
+</body>
+</html>
