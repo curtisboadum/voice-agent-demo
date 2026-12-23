@@ -16,18 +16,6 @@
     "use_speaker_boost": true,
     "speed": 1.1
   },
-  "gate": {
-    "checkedAt": "2026-12-23T14:13:37.864Z",
-    "accountTier": "creator",
-    "accountStatus": "active",
-    "creditsBefore": 8195,
-    "creditLimit": 151090,
-    "remainingBefore": 142895,
-    "remainingAfter": 142895,
-    "costThisRun": 387,
-    "overageExtensionEnabled": false,
-    "approvedVoiceMatch": true
-  },
   "segments": [
     {
       "id": "ay01",
@@ -114,5 +102,6 @@
       "alignment": "docs/evidence/ay03.alignment.json"
     }
   ],
-  "note": "Three narration sections were generated separately with the approved ElevenLabs Curtis Clone so the public call excerpt could sit between them. Section ay01 was recorded twice; the final take says recorded in the public FlowAudit demo."
+  "note": "Three narration sections were generated separately with the approved ElevenLabs Curtis Clone so the public call excerpt could sit between them. Section ay01 was recorded twice; the final take says recorded in the public FlowAudit demo.",
+  "creditNote": "The three original narration sections were generated on 2026-12-23 at 13:56 UTC. ay01 was re-recorded at 14:13 UTC. Per-request character cost and request IDs are recorded on each segment."
 }
